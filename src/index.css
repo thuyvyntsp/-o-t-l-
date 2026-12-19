@@ -1,0 +1,470 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    background-color: #2B1A12;
+    color: #3B2314;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Tactile game animations (compositor-only: transform & opacity) */
+@keyframes customerIdle {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.01, 0.99); }
+}
+
+@keyframes customerHappyJump {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(4px) scale(1.08, 0.9); }
+  50% { transform: translateY(-18px) scale(0.95, 1.08); }
+  75% { transform: translateY(2px) scale(1.05, 0.94); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes customerConfusedTilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg) translateX(-4px); }
+  65% { transform: rotate(7deg) translateX(3px); }
+}
+
+@keyframes jugMismatchShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-7px) rotate(-6deg); }
+  40% { transform: translateX(7px) rotate(6deg); }
+  60% { transform: translateX(-5px) rotate(-4deg); }
+  80% { transform: translateX(4px) rotate(3deg); }
+}
+
+@keyframes softInviteBounce {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+
+@keyframes laserGlow {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-42px) scale(1.15); opacity: 0; }
+}
+
+@keyframes pourStreamFlow {
+  0% { stroke-dashoffset: 28; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes starFlyUp {
+  0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translate(var(--tx, 140px), var(--ty, -180px)) scale(1.3) rotate(220deg); opacity: 0; }
+}
+
+@keyframes confettiDrop {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--cx, 40px), var(--cy, 90px)) rotate(var(--cr, 320deg)) scale(0.5); opacity: 0; }
+}
+
+@keyframes feverFramePulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@keyframes ghostDragSlide {
+  0% { transform: translate(0px, 0px) scale(1); opacity: 0; }
+  15% { transform: translate(0px, 0px) scale(0.92); opacity: 0.92; }
+  65% { transform: translate(var(--gx, 72px), var(--gy, 0px)) scale(0.92); opacity: 0.92; }
+  85% { transform: translate(var(--gx, 72px), var(--gy, 0px)) scale(1.04); opacity: 0.7; }
+  100% { transform: translate(var(--gx, 72px), var(--gy, 0px)) scale(1.04); opacity: 0; }
+}
+
+@keyframes ghostTapPulse {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.88; }
+  45% { transform: translateY(6px) scale(0.86); opacity: 1; }
+  70% { transform: translateY(-2px) scale(1.04); opacity: 0.9; }
+}
+
+@keyframes formulaFlyIn {
+  0% { transform: scale(0.4) translateY(30px); opacity: 0; }
+  25% { transform: scale(1.12) translateY(0px); opacity: 1; }
+  75% { transform: scale(1) translateY(0px); opacity: 1; }
+  100% { transform: scale(0.25) translate(220px, -180px); opacity: 0; }
+}
+
+@keyframes bellWobble {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-14deg); }
+  45% { transform: rotate(12deg); }
+  70% { transform: rotate(-7deg); }
+  85% { transform: rotate(4deg); }
+}
+
+@keyframes beamFlicker {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 0.82; }
+}
+
+.animate-customer-idle {
+  animation: customerIdle 2.8s ease-in-out infinite;
+}
+
+.animate-customer-happy {
+  animation: customerHappyJump 0.75s cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+.animate-customer-confused {
+  animation: customerConfusedTilt 0.65s ease-in-out 2;
+}
+
+.animate-jug-shake {
+  animation: jugMismatchShake 0.45s ease-in-out;
+}
+
+.animate-invite {
+  animation: softInviteBounce 2s ease-in-out infinite;
+}
+
+.animate-laser-glow {
+  animation: laserGlow 1.1s ease-in-out infinite;
+}
+
+.animate-bubble {
+  animation: bubbleRise 1.6s ease-out infinite;
+}
+
+.animate-pour-flow {
+  stroke-dasharray: 10 4;
+  animation: pourStreamFlow 0.35s linear infinite;
+}
+
+.animate-star-fly {
+  animation: starFlyUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti {
+  animation: confettiDrop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fever-frame {
+  animation: feverFramePulse 1.4s ease-in-out infinite;
+}
+
+.animate-ghost-drag {
+  animation: ghostDragSlide 1.85s ease-in-out infinite;
+}
+
+.animate-ghost-tap {
+  animation: ghostTapPulse 1.15s ease-in-out infinite;
+}
+
+.animate-formula-fly {
+  animation: formulaFlyIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bell-ring {
+  animation: bellWobble 0.45s ease-out;
+}
+
+.animate-beam {
+  animation: beamFlicker 1.3s ease-in-out infinite;
+}
+
+/* Crisp wood grain subtle utility */
+.wood-counter-surface {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 62, 24, 0.06) 0px,
+      rgba(120, 62, 24, 0.06) 28px,
+      transparent 28px,
+      transparent 56px
+    ),
+    linear-gradient(180deg, #F5D5A7 0%, #E7B87D 45%, #D9A15F 100%);
+}
+
+.diner-tile-backsplash {
+  background-color: #FFF7E6;
+  background-image:
+    linear-gradient(90deg, rgba(180, 120, 65, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(180, 120, 65, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tactile-btn {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms ease;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+}
+
+/* QoL animations (compositor-only: transform & opacity, plus SVG stroke-dashoffset) */
+@keyframes guideDashFlow {
+  0% { stroke-dashoffset: 38; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes ghostPlateGlide {
+  0% { transform: translate(0px, 0px) scale(0.92); opacity: 0; }
+  18% { transform: translate(calc(var(--dx, 0px) * 0.12), calc(var(--dy, -120px) * 0.12)) scale(0.96); opacity: 0.56; }
+  78% { transform: translate(calc(var(--dx, 0px) * 0.92), calc(var(--dy, -120px) * 0.92)) scale(0.84); opacity: 0.48; }
+  100% { transform: translate(var(--dx, 0px), var(--dy, -120px)) scale(0.76); opacity: 0; }
+}
+
+@keyframes idleDashedRadiate {
+  0% { transform: scale(1); opacity: 0.88; }
+  70% { transform: scale(1.045); opacity: 0.25; }
+  100% { transform: scale(1.07); opacity: 0; }
+}
+
+@keyframes idlePlateNudge {
+  0%, 100% { transform: translateY(0px); }
+  35% { transform: translateY(-11px); }
+  65% { transform: translateY(-2px); }
+}
+
+@keyframes sliceReturnPop {
+  0% { transform: scale(0.72); opacity: 0.45; }
+  60% { transform: scale(1.07); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes softWarningSlide {
+  0% { transform: translateY(-10px) scale(0.96); opacity: 0; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+.animate-guide-dash {
+  animation: guideDashFlow 0.95s linear infinite;
+}
+
+.animate-ghost-plate-glide {
+  animation: ghostPlateGlide 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-idle-radiate {
+  animation: idleDashedRadiate 1.9s ease-out infinite;
+}
+
+.animate-idle-plate-nudge {
+  animation: idlePlateNudge 1.8s ease-in-out infinite;
+}
+
+.animate-slice-return {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sliceReturnPop 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-soft-warning {
+  animation: softWarningSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tickSubdivideFlash {
+  0% { opacity: 0.35; transform: scaleX(0.92); }
+  45% { opacity: 1; transform: scaleX(1.03); }
+  100% { opacity: 0.75; transform: scaleX(1); }
+}
+
+@keyframes countMarkBounce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1.02); }
+}
+
+@keyframes syncGlowPulse {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+
+.animate-tick-flash {
+  animation: tickSubdivideFlash 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-count-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: countMarkBounce 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sync-glow {
+  animation: syncGlowPulse 0.95s ease-in-out infinite;
+}
+
+/* Game 2: Waterfall Canyon & Bridge animations (compositor-only) */
+@keyframes waterfallFlow {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(30px); }
+}
+
+@keyframes mistPuff {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.72; }
+  50% { transform: translateY(-5px) scale(1.09); opacity: 0.92; }
+}
+
+@keyframes truckIdleBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes truckCrossBridge {
+  0% { transform: translateX(0px); }
+  15% { transform: translateX(48px) translateY(-1px); }
+  75% { transform: translateX(520px) translateY(0px); }
+  100% { transform: translateX(650px); }
+}
+
+@keyframes truckSafeBrake {
+  0% { transform: translateX(0px) rotate(0deg); }
+  40% { transform: translateX(42px) rotate(0deg); }
+  58% { transform: translateX(46px) rotate(4deg); }
+  78% { transform: translateX(34px) rotate(-2deg); }
+  100% { transform: translateX(0px) rotate(0deg); }
+}
+
+@keyframes plankSnapIn {
+  0% { transform: translateY(22px) scale(0.95); opacity: 0.3; }
+  70% { transform: translateY(-3px) scale(1.02); opacity: 1; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+@keyframes scrapDropIn {
+  0% { transform: translateY(-26px) scale(0.7); opacity: 0; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+@keyframes idleSpotlightPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.85), 0 0 14px rgba(251, 191, 36, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(251, 191, 36, 0.35), 0 0 24px rgba(251, 191, 36, 0.8);
+  }
+}
+
+.animate-waterfall-stream {
+  animation: waterfallFlow 0.9s linear infinite;
+}
+
+.animate-waterfall-stream-slow {
+  animation: waterfallFlow 1.25s linear infinite;
+}
+
+.animate-mist-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mistPuff 2.4s ease-in-out infinite;
+}
+
+.bridge-truck-idle {
+  animation: truckIdleBob 1.8s ease-in-out infinite;
+}
+
+.bridge-truck-crossing {
+  animation: truckCrossBridge 1.75s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+}
+
+.bridge-truck-braking {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: truckSafeBrake 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-plank-snap {
+  animation: plankSnapIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-scrap-drop {
+  animation: scrapDropIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-idle-spotlight {
+  animation: idleSpotlightPulse 1.35s ease-in-out infinite;
+}
+
+/* Game 3: Ratio Racetrack compositor-only animations */
+@keyframes raceCarIdle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@keyframes raceCarRocket {
+  0% { transform: translateX(0px); }
+  12% { transform: translateX(-10px); }
+  75% { transform: translateX(520px); }
+  100% { transform: translateX(640px); }
+}
+
+@keyframes raceCarRevFail {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  20% { transform: translateX(16px) rotate(-2deg); }
+  45% { transform: translateX(8px) rotate(1.5deg); }
+  70% { transform: translateX(18px) rotate(-1.5deg); }
+  88% { transform: translateX(-3px) rotate(0.5deg); }
+}
+
+@keyframes lockArrowBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes reciprocalFlipPop {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(90deg) scale(1.08); }
+  100% { transform: rotate(180deg) scale(1); }
+}
+
+.race-car-idle {
+  animation: raceCarIdle 1.6s ease-in-out infinite;
+}
+
+.race-car-rocket {
+  animation: raceCarRocket 1.45s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+}
+
+.race-car-rev-fail {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: raceCarRevFail 0.72s ease-in-out;
+}
+
+.animate-lock-arrow {
+  animation: lockArrowBounce 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
