@@ -21,6 +21,10 @@ import { Game1Kitchen } from './components/Game1Kitchen';
 import { Game2Bridge } from './components/Game2Bridge';
 import { Game3Race } from './components/Game3Race';
 import { Game4Factory } from './components/Game4Factory';
+import { BgmControl } from './components/BgmControl';
+import { bgmManager } from './lib/bgmManager';
+import { sfxManager } from './lib/sfxManager';
+import { getBgmThemeForRoute } from './lib/bgmLogic';
 
 type AppRoute =
   | 'login'
@@ -73,6 +77,19 @@ export default function App() {
     if (auto === 'diagnostic') return 'diagnostic';
     return loadStudentSession() ? 'diagnostic_checking' : 'login';
   });
+
+  // Sync context-aware BGM theme & silence global SFX click sounds on Teacher Dashboard
+  useEffect(() => {
+    const isTeacherScreen = route === 'teacher_dashboard' && Boolean(teacherUser);
+    const activeRoute = isTeacherScreen ? 'teacher_dashboard' : route === 'teacher_dashboard' ? 'login' : route;
+    bgmManager.setTheme(getBgmThemeForRoute(activeRoute));
+    sfxManager.setTeacherMode(isTeacherScreen);
+  }, [route, teacherUser]);
+
+  // Install global zero-latency SFX click delegation & DOM feedback observer once
+  useEffect(() => {
+    return sfxManager.installGlobalListeners();
+  }, []);
 
   // Check diagnostic gate whenever entering 'diagnostic_checking' with a student session
   useEffect(() => {
@@ -190,8 +207,10 @@ export default function App() {
     });
   }, []);
 
+  let content: React.ReactNode;
+
   if (route === 'game1') {
-    return (
+    content = (
       <div className="h-screen w-full overflow-hidden">
         <Game1Kitchen
           key={studentSession?.studentId ?? 'guest'}
@@ -204,10 +223,8 @@ export default function App() {
         />
       </div>
     );
-  }
-
-  if (route === 'game2') {
-    return (
+  } else if (route === 'game2') {
+    content = (
       <div className="h-screen w-full overflow-hidden">
         <Game2Bridge
           key={studentSession?.studentId ?? 'guest-game2'}
@@ -221,10 +238,8 @@ export default function App() {
         />
       </div>
     );
-  }
-
-  if (route === 'game3') {
-    return (
+  } else if (route === 'game3') {
+    content = (
       <div className="h-screen w-full overflow-hidden">
         <Game3Race
           key={studentSession?.studentId ?? 'guest-game3'}
@@ -238,10 +253,8 @@ export default function App() {
         />
       </div>
     );
-  }
-
-  if (route === 'game4') {
-    return (
+  } else if (route === 'game4') {
+    content = (
       <div className="h-screen w-full overflow-hidden">
         <Game4Factory
           key={studentSession?.studentId ?? 'guest-game4'}
@@ -254,19 +267,15 @@ export default function App() {
         />
       </div>
     );
-  }
-
-  if (route === 'teacher_dashboard' && teacherUser) {
-    return (
+  } else if (route === 'teacher_dashboard' && teacherUser) {
+    content = (
       <TeacherDashboard
         teacher={teacherUser}
         onLogout={handleTeacherLogout}
       />
     );
-  }
-
-  if (route === 'diagnostic_checking') {
-    return (
+  } else if (route === 'diagnostic_checking') {
+    content = (
       <div
         className="w-full h-[100dvh] bg-[#FFFBF2] flex flex-col items-center justify-center p-6 text-center gap-3"
         data-testid="diagnostic-gate-loading"
@@ -283,11 +292,9 @@ export default function App() {
         </p>
       </div>
     );
-  }
-
-  if (route === 'diagnostic') {
+  } else if (route === 'diagnostic') {
     const activeStudent = studentSession ?? DEMO_DIAGNOSTIC_STUDENT;
-    return (
+    content = (
       <EntryDiagnosticTest
         key={activeStudent.studentId}
         student={activeStudent}
@@ -305,10 +312,8 @@ export default function App() {
         }}
       />
     );
-  }
-
-  if (route === 'island_map' && studentSession) {
-    return (
+  } else if (route === 'island_map' && studentSession) {
+    content = (
       <IslandMapView
         session={studentSession}
         onEnterGame1={() => setRoute('game1')}
@@ -318,12 +323,19 @@ export default function App() {
         onLogout={handleStudentLogout}
       />
     );
+  } else {
+    content = (
+      <LoginPortal
+        onStudentLoginSuccess={handleStudentLoginSuccess}
+        onTeacherLoginSuccess={handleTeacherLoginSuccess}
+      />
+    );
   }
 
   return (
-    <LoginPortal
-      onStudentLoginSuccess={handleStudentLoginSuccess}
-      onTeacherLoginSuccess={handleTeacherLoginSuccess}
-    />
+    <>
+      {content}
+      <BgmControl screen={route} />
+    </>
   );
 }
